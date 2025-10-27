@@ -23,6 +23,13 @@ function handleSuggestionDoubleClick(element, prompts, index, stopAnimationFn) {
     const fullText = prompts[index];
     element.value = fullText;
     element.placeholder = ''; // Clear placeholder to show the value
+    
+    // Add animation class and remove it after it completes
+    element.classList.add('colorize-animation');
+    element.addEventListener('animationend', () => {
+        element.classList.remove('colorize-animation');
+    }, { once: true });
+
     element.focus();
     // Move cursor to the end
     element.setSelectionRange(fullText.length, fullText.length);
